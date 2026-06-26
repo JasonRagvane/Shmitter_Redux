@@ -1,5 +1,4 @@
-import { changeName } from "../actions/userActions";
-import { SmitterContext } from "../utils/context";
+import { changeAvatar, changeName } from "../features/user/userSlice";
 import { useSelector, useDispatch } from "react-redux";
 
 const Avatar = ({ size }) => {

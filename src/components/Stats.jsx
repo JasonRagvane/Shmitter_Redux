@@ -1,6 +1,6 @@
-import { changeStats } from "../actions/statsActions";
 import Avatar from "./Avatar";
 import { useSelector, useDispatch } from "react-redux";
+import { changeStats } from "../features/stats/statsSlice";
 
 const Stats = () => {
   const { name } = useSelector((state) => state.user);
@@ -16,22 +16,32 @@ const Stats = () => {
       <div className="stats">
         <div
           onClick={() => {
-            dispatch(changeStats("followers", 1));
+            dispatch(
+              changeStats({
+                statsType: "followers",
+                sum: 1,
+              }),
+            );
           }}
           onContextMenu={(e) => {
             e.preventDefault();
-            dispatch(changeStats("followers", -1));
+            dispatch(changeStats({ statsType: "followers", sum: -1 }));
           }}
         >
           Followers: {followers}
         </div>
         <div
           onClick={(e) => {
-            dispatch(changeStats("following", 1));
+            dispatch(
+              changeStats({
+                statsType: "following",
+                sum: 1,
+              }),
+            );
           }}
           onContextMenu={(e) => {
             e.preventDefault();
-            dispatch(changeStats("following", -1));
+            dispatch(changeStats({ statsType: "following", sum: -1 }));
           }}
         >
           Following: {following}
