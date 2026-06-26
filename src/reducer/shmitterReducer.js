@@ -9,6 +9,13 @@ export const shmitterReducer = combineReducers({
     stats: statsReducer
 });
 
+// export const rootReducer = (state, action) => {
+//     {
+//         user: userReducer(state.user, action),
+//             stats: statsReducer(state.stats, action)
+//     }
+// }
+
 /*
 type State = {
     user: {
